@@ -11,16 +11,8 @@ from typing import Any
 import streamlit as st
 import streamlit.components.v1 as components
 from openai import OpenAI
-from dotenv import load_dotenv
-
-
-# ローカル保存用のJSONファイル
-DATA_FILE = Path("storylog_data.json")
-ENV_FILE = Path(".env")
-UI_STATE_FILE = Path("storylog_ui_state.json")  # 追加: オンボーディング状態の保存先
-
-# アプリ起動時にフォルダ内の .env を読み込む
-load_dotenv(dotenv_path=ENV_FILE)
+import os
+api_key = os.getenv("OPEN_API_KEY")
 
 # 感情候補と、雰囲気調整に使う説明文
 EMOTION_OPTIONS = {
