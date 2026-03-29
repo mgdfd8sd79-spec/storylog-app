@@ -11,9 +11,11 @@ from typing import Any
 import streamlit as st
 import streamlit.components.v1 as components
 from openai import OpenAI
-import os
-api_key = os.getenv("OPEN_API_KEY")
-
+def get_client() -> OpenAI | None:
+    key = os.getenv("OPENAI_API_KEY")
+from pathlib import Path
+DATA_FILE = Path("data.json")
+UI_STATE_FILE = Path("ui_state.json")
 # 感情候補と、雰囲気調整に使う説明文
 EMOTION_OPTIONS = {
     "嬉しい": "喜びや軽やかさがにじむ雰囲気",
